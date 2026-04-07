@@ -2,6 +2,7 @@ const path = require('path');
 const express = require('express');
 const session = require('express-session');
 
+const initDb = require('./init-db');
 const authRoutes = require('./routes/authRoutes');
 const membershipRoutes = require('./routes/membershipRoutes');
 const eventRoutes = require('./routes/eventRoutes');
@@ -46,6 +47,17 @@ app.get('/flow', (req, res) => {
 
 app.use(express.static(path.join(__dirname, 'public')));
 
-app.listen(PORT, () => {
-  console.log('Server up on http://localhost:' + PORT);
-});
+async function start() {
+  try {
+    await initDb();
+  } catch (err) {
+    console.error('Exiting: could not initialise database.', err.message);
+    process.exit(1);
+  }
+
+  app.listen(PORT, () => {
+    console.log('Server up on http://localhost:' + PORT);
+  });
+}
+
+start();
