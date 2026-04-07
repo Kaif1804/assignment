@@ -1,9 +1,6 @@
 -- Event Management System - MySQL setup
 -- Run: mysql -u root -p < schema.sql
 
-CREATE DATABASE IF NOT EXISTS event;
-USE event;
-
 CREATE TABLE users (
   id INT AUTO_INCREMENT PRIMARY KEY,
   username VARCHAR(50) NOT NULL UNIQUE,
