@@ -5,6 +5,7 @@ const session = require('express-session');
 const authRoutes = require('./routes/authRoutes');
 const membershipRoutes = require('./routes/membershipRoutes');
 const eventRoutes = require('./routes/eventRoutes');
+const initDb = require('./init-db');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -48,4 +49,10 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 app.listen(PORT, () => {
   console.log('Server up on http://localhost:' + PORT);
+
+  // Attempt DB initialisation but never crash the process if it fails.
+  // The error will be visible in the logs so the root cause can be diagnosed.
+  initDb().catch((err) => {
+    console.error('[init-db] Database initialisation failed (app still running):', err.message);
+  });
 });
